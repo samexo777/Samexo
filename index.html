@@ -99,15 +99,16 @@ body.sub #pakkumine{display:none}
 <section class="w" id="pakkumine">
 <h2>Küsi pakkumist</h2>
 <p>Telefon: <a href="tel:+37256240116">+372 56 240 116</a><br>E-post: <a href="mailto:Samexo777@gmail.com">Samexo777@gmail.com</a></p>
-<form id="vorm" action="https://formsubmit.co/Samexo777@gmail.com" method="POST">
+<form id="vorm" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="f3929b9d-743e-4aa3-8779-75a23a657a74">
 <label>Nimi<input name="Nimi" autocomplete="name" required></label>
 <label>E-post<input type="email" name="email" autocomplete="email" required></label>
 <label>Telefon<input type="tel" name="Telefon" autocomplete="tel" required></label>
 <label>Sõnum<textarea name="Sõnum" rows="5" required></textarea></label>
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<input type="hidden" name="_subject" value="Uus pakkumise päring kodulehelt">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="subject" value="Uus pakkumise päring kodulehelt">
 <button type="submit">Saada</button>
-<small>Sisestatud andmed saadetakse Samexo OÜ-le teenuse FormSubmit kaudu, et saaksime sinuga ühendust võtta.</small>
+<small>Sisestatud andmed saadetakse Samexo OÜ-le teenuse Web3Forms kaudu, et saaksime sinuga ühendust võtta.</small>
 </form>
 </section>
 </main>

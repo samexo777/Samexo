@@ -233,6 +233,7 @@ body .back a{display:block;margin:0;padding:0 .6rem;border:0;font-size:1.3rem;li
 #vorm .vastus{margin:0;font-weight:600}#vorm .vastus:empty{display:none}
 #vorm .linnuke input{-webkit-appearance:none;appearance:none;flex:none;width:1.35rem;height:1.35rem;margin:0;padding:0;background:#b7cdbd;border:2px solid #173a2c;border-radius:5px;cursor:pointer;display:grid;place-content:center}#vorm .linnuke input:checked::after{content:"";width:.35rem;height:.7rem;border:solid #173a2c;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}#vorm .linnuke input:focus-visible{outline:2px solid #173a2c;outline-offset:2px}
 #vorm{max-width:23rem;gap:.6rem}#vorm label{gap:.1rem;font-size:1rem}#vorm input:not([type=checkbox]):not([type=hidden]),#vorm textarea{padding:.35rem .6rem;border-radius:8px;font-size:1rem;font-weight:400}#vorm button[type=submit]{padding:.55rem;font-size:1rem}
+#vorm textarea{overflow:hidden;resize:none}
 </style>
 </head>
 <body class="fade">
@@ -587,6 +588,14 @@ document.querySelectorAll('.riba [data-kopeeri]').forEach(n=>n.addEventListener(
 // teenuste ringpildid võetakse galeriist, et pildid poleks failis topelt
 document.querySelectorAll('[data-pilt]').forEach(i=>{const a=document.querySelector('img[alt="'+i.dataset.pilt+'"]');if(a)i.src=a.src});
 document.querySelector('#teenused .kysi').addEventListener('click',()=>vormile());
+// sõnumi lahter venib teksti järgi pikemaks
+const sonum=document.querySelector('#vorm textarea');
+function venitaSonum(){
+  sonum.style.height='auto';
+  if(sonum.value)sonum.style.height=sonum.scrollHeight+sonum.offsetHeight-sonum.clientHeight+'px';
+}
+sonum.addEventListener('input',venitaSonum);
+addEventListener('resize',venitaSonum);
 // pakkumise vorm saadetakse lehelt lahkumata
 const vorm=document.getElementById('vorm');
 vorm.addEventListener('submit',async e=>{
@@ -597,7 +606,7 @@ vorm.addEventListener('submit',async e=>{
   try{
     const r=await fetch(vorm.action,{method:'POST',body:new URLSearchParams(new FormData(vorm))});
     if(!(await r.json()).success)throw 0;
-    vorm.reset(); vastus.textContent='Aitäh! Päring on saadetud, võtame sinuga ühendust.';
+    vorm.reset(); venitaSonum(); vastus.textContent='Aitäh! Päring on saadetud, võtame sinuga ühendust.';
   }catch(err){
     vastus.textContent='Saatmine ei õnnestunud. Palun helista +372 56 240 116 või kirjuta samexo777@gmail.com.';
   }

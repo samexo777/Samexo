@@ -311,14 +311,21 @@ const h=document.querySelector('header');
 const main=document.querySelector('main');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=Math.min(scrollY,300), last=0;
+// puuteekraanil kerib sisu ise (ilma JS-i järele nihutamata), muidu iPhone'il väriseb
+const puute=matchMedia('(pointer: coarse)').matches;
+let laius=innerWidth, korgusAken=innerHeight; // iPhone'i aadressiriba liikumine ei muuda kõrgust
+addEventListener('resize',()=>{if(!puute||innerWidth!==laius){laius=innerWidth;korgusAken=innerHeight}});
+let vH='', vP='', vS='';
 function frame(now){
   const dt=Math.min(50,now-last); last=now;
   // alamlehtedel lühem ja kiirem liikumine
-  const DIST=document.body.classList.contains('sub')?150:300;
-  const goal=Math.min(scrollY,DIST);
+  const c=document.body.className;
+  const full=Math.max(korgusAken*(/(^| )(sub|kontakt)( |$)/.test(c)?0.4:0.5),/(^| )(sub|kontakt)( |$)/.test(c)?0:390);
+  const DIST=puute?full-110:document.body.classList.contains('sub')?150:300;
+  const goal=Math.max(0,Math.min(scrollY,DIST));
   glide(dt);
   cur=goal;
-  const p=cur/DIST, full=Math.max(innerHeight*(document.body.classList.contains('kontakt')?0.4:document.body.classList.contains('sub')?0.4:0.5),!/(^| )(sub|kontakt)( |$)/.test(document.body.className)?390:0), height=full-(full-110)*p;
+  const p=cur/DIST, height=full-(full-110)*p;
   let korgusNyyd=height, sisu=height+cur;
   if(sild){
     const k=Math.max(0,Math.min(1,(now-sild.t0)/550)), e=1-Math.pow(1-k,3);
@@ -326,10 +333,10 @@ function frame(now){
     sisu=sild.h0+(height+cur-sild.h0)*e;
     if(k===1)sild=null;
   }
-  h.style.height=korgusNyyd+'px';
-  h.style.setProperty('--p',p);
-  h.classList.toggle('small',p>0.6);
-  main.style.paddingTop=document.body.classList.contains('plain')?'':sisu+'px';
+  const nH=korgusNyyd+'px', nP=String(p), nS=document.body.classList.contains('plain')?'':sisu+'px';
+  if(nH!==vH)h.style.height=vH=nH;
+  if(nP!==vP){h.style.setProperty('--p',vP=nP);h.classList.toggle('small',p>0.6)}
+  if(nS!==vS)main.style.paddingTop=vS=nS;
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -545,7 +552,7 @@ document.querySelector('.riba a').addEventListener('click',e=>{
   }
   requestAnimationFrame(()=>{
     const top=document.getElementById('pakkumine').getBoundingClientRect().top+scrollY;
-    const y=top-parseFloat(main.style.paddingTop||0)+410-216;
+    const y=puute?top-216:top-parseFloat(main.style.paddingTop||0)+410-216;
     calm?scrollTo(0,y):go(y);
   });
 });

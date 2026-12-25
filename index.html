@@ -232,6 +232,7 @@ body .back a{display:block;margin:0;padding:0 .6rem;border:0;font-size:1.3rem;li
 #teenused .piirkond{margin:0 auto 2.5rem;max-width:36rem}
 #vorm .vastus{margin:0;font-weight:600}#vorm .vastus:empty{display:none}
 #vorm .linnuke input{-webkit-appearance:none;appearance:none;flex:none;width:1.35rem;height:1.35rem;margin:0;padding:0;background:#b7cdbd;border:2px solid #173a2c;border-radius:5px;cursor:pointer;display:grid;place-content:center}#vorm .linnuke input:checked::after{content:"";width:.35rem;height:.7rem;border:solid #173a2c;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}#vorm .linnuke input:focus-visible{outline:2px solid #173a2c;outline-offset:2px}
+#vorm{max-width:23rem;gap:.6rem}#vorm label{gap:.1rem;font-size:1rem}#vorm input:not([type=checkbox]):not([type=hidden]),#vorm textarea{padding:.35rem .6rem;border-radius:8px;font-size:1rem;font-weight:400}#vorm button[type=submit]{padding:.55rem;font-size:1rem}
 </style>
 </head>
 <body class="fade">
@@ -276,7 +277,7 @@ body .back a{display:block;margin:0;padding:0 .6rem;border:0;font-size:1.3rem;li
 <label>Ees- ja perenimi<input name="Nimi" autocomplete="name" required></label>
 <label>E-post<input type="email" name="email" autocomplete="email" required></label>
 <label>Telefon<input type="tel" name="Telefon" autocomplete="tel" required></label>
-<label>Sõnum<textarea name="Sõnum" rows="5" required></textarea></label>
+<label>Sõnum<textarea name="Sõnum" rows="3" required></textarea></label>
 <label class="linnuke"><input type="checkbox" name="ESTO järelmaks" value="Jah, soovib järelmaksu"><span>Soovin kasutada <b class="estonimi">ESTO AS</b> järelmaksu</span></label>
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <button type="submit">Saada</button>

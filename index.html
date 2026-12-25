@@ -99,7 +99,7 @@ body.sub #pakkumine{display:none}
 <section class="w" id="pakkumine">
 <h2>Küsi pakkumist</h2>
 <p>Telefon: <a href="tel:+37256240116">+372 56 240 116</a><br>E-post: <a href="mailto:Samexo777@gmail.com">Samexo777@gmail.com</a></p>
-<form id="vorm">
+<form id="vorm" action="https://formsubmit.co/Samexo777@gmail.com" method="POST">
 <label>Nimi<input name="Nimi" autocomplete="name" required></label>
 <label>E-post<input type="email" name="email" autocomplete="email" required></label>
 <label>Telefon<input type="tel" name="Telefon" autocomplete="tel" required></label>
@@ -108,7 +108,6 @@ body.sub #pakkumine{display:none}
 <input type="hidden" name="_subject" value="Uus pakkumise päring kodulehelt">
 <button type="submit">Saada</button>
 <small>Sisestatud andmed saadetakse Samexo OÜ-le teenuse FormSubmit kaudu, et saaksime sinuga ühendust võtta.</small>
-<p id="teade" role="status"></p>
 </form>
 </section>
 </main>
@@ -178,23 +177,6 @@ addEventListener('wheel',e=>{
 addEventListener('pointerdown',()=>moving=false);
 addEventListener('keydown',()=>moving=false);
 h.addEventListener('click',e=>{if(e.target.closest('.logo,h2'))(calm?scrollTo(0,0):go(0))});
-</script>
-<script>
-const vorm=document.getElementById('vorm'), teade=document.getElementById('teade');
-vorm.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const nupp=vorm.querySelector('button');
-  nupp.disabled=true; teade.textContent='Saadan…';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/Samexo777@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(vorm)});
-    const d=await r.json();
-    if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('viga '+r.status));
-    vorm.reset(); teade.textContent='Aitäh! Päring on saadetud.';
-  }catch(err){
-    teade.textContent='Saatmine ei õnnestunud. Palun helista või kirjuta meile. (Põhjus: '+err.message+')';
-  }
-  nupp.disabled=false;
-});
 </script>
 </body>
 </html>
